@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="/css/app.css">
+    <title>Engine Orders</title>
+</head>
+<body>
+    <button><%- include('../partials/nav') %></button>
+   <h1>Below Is A List Of Your Ordered Engines</h1>
+ <% order.forEach(currentorder => { %>
+    <%
+        let engineName = 'Unknown Engine';
+        let engineHp = 'N/A';
+        let foundEngine = null;
+
+        if (v6) {
+            foundEngine = v6.find(engine => engine._id.toString() === currentorder.name);
+        }
+
+
+        if (!foundEngine && v8) {
+            foundEngine = v8.find(engine => engine._id.toString() === currentorder.name);
+        }
+
+        if (foundEngine) {
+            engineName = foundEngine.name;
+            engineHp = foundEngine.hp;
+        }
+    %>
+        <hr>
+        <h1>The Specs Of The <%= engineName %> Engine</h1>
+            <ul>
+                <li>It has <%= engineHp %> Horsepower</li>
+                <li>SKU#: <%= currentorder.name %></li>
+            </ul>
+         <% if (currentorder.needInstallation = true) { %>
+            <p>Engine Installation been purchased so it will be in a crate for pickup</p>
+        <% } else { %>
+            <p>Engine Installation not been purchased so it will be installed by the shop in house</p>
+        <%} %>
+         <% if (currentorder.needEngineSwap = true) { %>
+            <p>Engine Swap has been purchased and will be handled by the shop</p>
+        <% } else { %>
+            <p>Engine Swap has not been purchased so it will be in a crate for pickup</p>
+        <% } %>
+            <form action="/automotive/engineorders/<%=currentorder._id%>?_method=DELETE" method="POST">
+            <button type="submit">Delete</button>
+            </form>
+            <div>
+                <a href="/automotive/engineorders/<%=currentorder._id %>/edit">Edit <%= order.name %></a>
+            </div>
+    <%})%>
+    <hr>
+    <div>
+        <a href="/automotive/v6engine">Back to V6 Engines</a>
+    </div>
+    <div>
+        <a href="/automotive/v8engine">Back to V8 Engines</a>
+    </div>
+    <hr>
+</body>
+</html>

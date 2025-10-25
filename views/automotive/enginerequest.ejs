@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="/css/app.css">
+    <title>Document</title>
+</head>
+<body>
+    <button><%- include('../partials/nav') %></button>
+    <hr>
+       <form action="/automotive/order" method="POST">
+        <div>
+        <label for="name">SKU#: </label>
+        <input type="text" name="name" id="name" />
+        </div>
+
+        <div>
+        <label for="v6">Is it a V6?</label>
+        <input type="checkbox" name="v6" id="v6" />
+        </div>
+
+        <div>
+        <label for="v8">Is it a V8?</label>
+        <input type="checkbox" name="v8" id="v8" />
+        </div>
+
+        <div>
+        <label for="swap">Do you need us to do an engine swap into another</br> 4runner and take an engine out?</label>
+        <input type="checkbox" name="needEngineSwap" id="swap" />
+        </div>
+
+        <div>
+        <label for="install">Do you need us to install the into a 4runner?</label>
+        <input type="checkbox" name="needInstallation" id="install" />
+        </div>
+
+        <div>
+        <button type="submit">Add Engine Order</button>
+        </div>
+    </form>
+    <hr>
+    <div>
+        <a href="/automotive/v6engine">Back to V6 Engines</a>
+    </div>
+    <div>
+        <a href="/automotive/v8engine">Back to V8 Engines</a>
+    </div>
+</body>
+</html>

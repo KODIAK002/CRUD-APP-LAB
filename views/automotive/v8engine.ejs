@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="/css/app.css">
+    <title>V8 Engine List</title>
+</head>
+<body>
+    <button><%- include('../partials/nav') %></button>
+   <h1>Here are our V8 Engines and thier specs</h1>
+       <% v8.forEach(engine => { %>
+        <hr>
+        <h1>The Specs Of The <%= engine.name %> Engine</h1>
+            <ul>
+                <li>It has <%= engine.hp %> Horsepower</li>
+                <li>SKU#: <%= engine.id %></li>
+            </ul>
+        <p>Click this link to fill out a request form for this engine: <a href=/automotive/enginerequest>Order Form</a></p>
+        <hr>
+    <%})%>
+
+</body>
+</html>

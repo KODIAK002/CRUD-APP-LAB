@@ -1,0 +1,9 @@
+1. Automotive.ejs is for showing off the whole list of engines the shop will hold
+2. v6engine.ejs  and v8engine will have its own schema and create form to get a new engine and its own post route to
+enginerequest.ejs which will show which engines have been ordered.(Can use one schema if you filter it by specifc words like v6 using find operater from mongoose)
+3. v6engine.ejs and v8engine.ejs will both show the resepctive engines its file is named after and each will have
+its own div to hold the specific specs about each engine and each div will have a link to the respective form to create
+an order for an engine.
+3. Same styling sheet for the engine pages but automative.ejs will have its own and the request forms will have thier own
+4. The page that will hold all engine requests form the customer will need a link to a edit page so you can edit the
+order they made if they want to change something
